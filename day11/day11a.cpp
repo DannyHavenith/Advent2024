@@ -39,7 +39,7 @@ namespace {
             }
             else if (const auto &[success, left, right] = SplitDigits( value); success)
             {
-            value = left;
+                value = left;
                 newStones += StoneCount( blinks, right);
             }
             else
