@@ -26,8 +26,8 @@ Just for fun, some timing results for the solutions so far:
 | day 08 a  | 245 us    |
 | day 08 b  | 772 us    |
 | day 09 a  | 256 us    |
-| day 10 a  | 802 us    |
 | day 09 b  | 17.4 ms   |
+| day 10 a  | 802 us    |
 | day 10 b  | 886 us    |
 | day 11 a  | 1568 us   |
 | day 11 b  | 49.8 ms   |
