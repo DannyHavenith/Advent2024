@@ -32,3 +32,5 @@ Just for fun, some timing results for the solutions so far:
 | day 11 a  | 1568 us   |
 | day 11 b  | 49.8 ms   |
 | day 12 a  | 531 us    |
+| day 13 a  | 630us     |
+| day 13 b  | 636us     |
