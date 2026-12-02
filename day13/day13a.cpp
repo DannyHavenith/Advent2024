@@ -2,34 +2,36 @@
 #include <fstream>
 #include <regex>
 #include <string>
-#include <utility>
 
 #include "../timer.h"
 
 namespace {
-    using Number = int;
+    using Number = std::int64_t;
     using Machine = std::array< std::array<Number, 3>, 2>;
+    constexpr auto A = 0;
+    constexpr auto B = 1;
+    constexpr auto R = 2;
 
-    // for the magnitude of the numbers in 13a we can "brute force" a solution.
-    std::size_t Coins( Machine machine)
+    // solve pA + qB = R1, sA + tB = R2
+    std::size_t Coins( Machine m)
     {
-        if (machine[0][2]/machine[0][1] > machine[1][2]/machine[1][1])
+        const auto b = m[1][A] * m[0][B] - m[0][A] * m[1][B];
+        if (b == 0)
         {
-            swap( machine[0], machine[1]);
+            std::cout << "not independent\n";
+            return 0;
         }
 
-        const auto &x = machine[0];
-        const auto &y = machine[1];
+        const auto r = m[1][A] * m[0][R] - m[0][A] * m[1][R];
+        if (r % b) return 0;
+        const auto bPresses = r / b;
+        if (bPresses < 1) return 0;
 
-        for (int b = std::min( 100, x[2]/x[1]); b > 0; --b)
-        {
-            if ( (x[2] - b * x[1]) % x[0] == 0)
-            {
-                const auto a = (x[2]  - b * x[1]) /x[0];
-                if (a * y[0] + b * y[1] == y[2]) return 3 * a + b;
-            }
-        }
-        return 0;
+        const auto remainder = m[0][R] - bPresses * m[0][B];
+        if (remainder % m[0][A]) return 0;
+        const auto aPresses = remainder ? remainder / m[0][A] : 0;
+
+        return 3 * aPresses + bPresses;
     }
 }
 
@@ -49,16 +51,16 @@ int main()
     {
         Machine machine;
         if (not getline( input, line) or not regex_match( line, match, buttonPattern)) break;
-        machine[0][0] = stoi( match[2]);
-        machine[1][0] = stoi( match[3]);
+        machine[0][A] = stoi( match[2]);
+        machine[1][A] = stoi( match[3]);
 
         if (not getline( input, line) or not regex_match( line, match, buttonPattern)) break;
-        machine[0][1] = stoi( match[2]);
-        machine[1][1] = stoi( match[3]);
+        machine[0][B] = stoi( match[2]);
+        machine[1][B] = stoi( match[3]);
 
         if (not getline( input, line) or not regex_match( line, match, prizePattern)) break;
-        machine[0][2] = stoi( match[1]);
-        machine[1][2] = stoi( match[2]);
+        machine[0][R] = stoi( match[1]);
+        machine[1][R] = stoi( match[2]);
         sum += Coins( machine);
 
         getline( input, line); // eat the empty line
