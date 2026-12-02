@@ -1,0 +1,70 @@
+---
+BasedOnStyle: Microsoft
+IndentWidth: 4
+UseTab: Never
+
+# Allman brace style: opening braces on their own line for all constructs
+BreakBeforeBraces: Allman
+
+# Namespace bodies are indented
+NamespaceIndentation: All
+
+# C++20
+Standard: c++20
+
+# Column limit
+ColumnLimit: 115
+
+# If parameters/arguments don't all fit on one line, they all move to separate
+# lines. none stay on the opening-paren line.
+AlignAfterOpenBracket: AlwaysBreak
+BinPackParameters: false
+BinPackArguments: false
+AllowAllParametersOfDeclarationOnNextLine: false
+
+# Access specifiers (public/private/protected) align with the opening brace
+AccessModifierOffset: -4
+
+# Pointer/reference symbols bind to the variable type: int* p, int& r
+PointerAlignment: Left
+
+# template <...> and the class/function declaration always on separate lines
+AlwaysBreakTemplateDeclarations: Yes
+
+# Base and member initializers start on a new line if they don't fit on the
+# current line, colon moves to the new line
+BreakConstructorInitializers: BeforeColon
+PackConstructorInitializers: NextLineOnly
+
+# Remove spaces immediately inside parentheses: func(a, b) not func( a, b )
+SpacesInParens: Never
+
+# No spaces inside template angle brackets: vector<int> not vector< int >
+SpacesInAngles: Never
+
+# Align names of consecutive variable declarations
+AlignConsecutiveDeclarations:
+  Enabled: true
+  AcrossEmptyLines: false
+  AcrossComments: false
+#  AlignFunctionDeclarations: false # requires clangd-format > 19
+
+SortIncludes: CaseInsensitive
+IncludeBlocks: Regroup
+IncludeCategories:
+  - Regex: '^"'
+    Priority: 1
+  - Regex: '^<[A-Za-z0-9_]+>$'
+    Priority: 3
+  - Regex: '^<'
+    Priority: 2
+
+# Allow brace-less if/else statements on a single line: if (doExit) return 0;
+# (pairs with clang-tidy readability-braces-around-statements.ShortStatementLines)
+AllowShortIfStatementsOnASingleLine: AllIfsAndElse
+
+# Never collapse lambda bodies onto a single line; keep braces on their own lines
+AllowShortLambdasOnASingleLine: Inline
+
+# Do not break string literals that exceed the column limit
+BreakStringLiterals: false
